@@ -6,7 +6,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zaba Trivia">
 <meta property="og:title" content="Zaba Trivia — The fast family trivia game">
-<meta property="og:description" content="Pass-and-play family trivia for 1–6 players: history, sports, NFL, food, landmarks, flags, odd facts and more, with a ticking clock, steals and player levels.">
+<meta property="og:description" content="Pass-and-play family trivia for 1–6 players: history, sports, NFL, food, landmarks, flags, animals, American history, math and more, with a ticking clock, steals and player levels.">
 <meta property="og:url" content="https://zabatrivia.com/">
 <meta property="og:image" content="https://zabatrivia.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -894,9 +894,9 @@ html.tv-compact.presentation-active #presentation-stage .spot .clock .countdown-
 .su-play{margin-top:14px}
 .su-play .full{min-height:54px;font-size:18px}
 .su .error{margin-top:10px}
-/* Game options with 13 categories: tighter chips on short screens */
-@media(max-height:700px) and (max-width:559px){.opt-cats{gap:5px}.opt-cat{min-height:34px;padding-top:3px;padding-bottom:3px}}
-@media(max-height:500px) and (min-width:640px){.opt-cats{grid-template-columns:repeat(5,minmax(0,1fr))}.opt-cat{min-height:32px;font-size:12px;gap:5px;padding:2px 6px}.opt-cat .tick{width:16px;height:16px;font-size:10px}}
+/* Game options with 16 categories: tighter chips on short screens */
+@media(max-height:700px) and (max-width:559px){.opt-cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.opt-cat{min-height:42px;padding:3px 4px;gap:4px;font-size:11px;letter-spacing:-.02em;line-height:1.1}.opt-cat .ico{font-size:14px}.opt-cat .tick{display:none}.modal-gameoptions{gap:7px;padding:10px 12px}}
+@media(max-height:500px) and (min-width:640px){.opt-cats{grid-template-columns:repeat(6,minmax(0,1fr))}.opt-cat{min-height:36px;font-size:12px;gap:5px;padding:2px 6px}.opt-cat .tick{display:none}}
 @media(min-width:900px){.su{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr)}}
 .su-side{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0;align-content:start}
 .su-quickpanel .su-quick{border:0;padding:0;margin:0}
@@ -1215,7 +1215,7 @@ id|Indonesia||Asia|easy|Indonesian rupiah
 ye|Yemen||Asia|medium|Yemeni rial
 gq|Equatorial Guinea||Africa|hard|Central African CFA franc
 `.trim().split('\n').map(l=>{let [iso,name,capital,continent,difficulty,currency]=l.split('|');return {iso,name,capital,continent,difficulty,currency}});
-const CATEGORIES=['Countries & capitals','Physical geography','World history','Famous landmarks','Flags of the world','World cultures','Sports','World events','Languages','Odd facts','Food','Mountains, oceans & rivers','NFL team history'];
+const CATEGORIES=['Countries & capitals','Physical geography','World history','Famous landmarks','Flags of the world','World cultures','Sports','World events','Languages','Odd facts','Food','Mountains, oceans & rivers','NFL team history','Animals','American history','Mathematics'];
 const BANK=[];
 const hash=s=>[...s].reduce((n,c)=>(Math.imul(31,n)+c.charCodeAt(0))>>>0,0);
 function pickWrong(list,correct,seed){return [...new Set(list.filter(x=>x&&x!==correct))].sort((a,b)=>hash(seed+a)-hash(seed+b)).slice(0,3)}
@@ -1262,7 +1262,41 @@ function rows(cat, str){
  'What was the ancient writing system associated with clay tablets in Mesopotamia?':'cuneiform',
  'What is the currency of Japan called?':'currency-jp',
  'The Strait of Gibraltar connects the Atlantic and which sea?':'gibraltar',
- 'Which strait separates Europe from Africa at its western Mediterranean entrance?':'gibraltar'
+ 'Which strait separates Europe from Africa at its western Mediterranean entrance?':'gibraltar',
+ // Same fact as an older question: share its key so both never appear in one game.
+ 'What ship brought the Pilgrims to Plymouth in 1620?':'fact-128031657',
+ 'Who is famous for a midnight ride warning that British troops were coming?':'fact-3269894642',
+ 'Who helped many enslaved people escape on the Underground Railroad?':'fact-1758780640',
+ 'Who gave the "I Have a Dream" speech?':'fact-1105094409',
+ 'Who was the first person to walk on the Moon?':'fact-1047589619',
+ 'Which inventor is best known for a practical light bulb?':'fact-1775063357',
+ 'Which country gave the Statue of Liberty to the United States?':'fact-3097500148',
+ 'In which city is the Liberty Bell?':'fact-3752605573',
+ 'In which city was the Declaration of Independence signed?':'fact-2837612517',
+ 'What was the first permanent English settlement in America?':'fact-1514210314',
+ 'Which naval base was attacked on December 7, 1941?':'fact-104633947',
+ 'Who was president for most of World War II?':'fact-3813319493',
+ 'Who was the first Black president of the United States?':'fact-418077457',
+ 'From which country did the U.S. buy Alaska?':'fact-3507928448',
+ 'Which battle was the turning point that brought France in as an American ally?':'fact-1694514914',
+ 'Where did the first shots of the Civil War ring out?':'fact-3615716452',
+ 'Where did Robert E. Lee surrender to Ulysses S. Grant?':'fact-4026239996',
+ 'Who founded the American Red Cross?':'fact-3904913642',
+ 'Which pilot flew solo nonstop from New York to Paris in 1927?':'fact-151077680',
+ 'Which baseball player broke the modern major league color barrier in 1947?':'fact-1577617479',
+ 'Who was the first American to orbit Earth?':'fact-3850280715',
+ 'Which Apollo mission first landed people on the Moon?':'fact-3778869689',
+ 'What postwar program helped rebuild Western Europe?':'fact-1013548274',
+ 'Which lost colony vanished from the coast of North Carolina?':'fact-3897069877',
+ 'Which Greek thinker is said to have shouted "Eureka!" in his bath?':'fact-3572926458',
+ 'What is a group of crows traditionally called?':'tf-1573294958',
+ 'What is a group of flamingos called?':'tf-1417248774',
+ 'Which animal\'s fingerprints look very similar to a human\'s?':'tf-366776953',
+ 'What color is a polar bear\'s skin?':'tf-2394228870',
+ 'How many neck bones does a giraffe have?':'tf-4224671046',
+ 'Which tiny animals, also called water bears, can survive the vacuum of space?':'tf-303748895',
+ 'How many cards are in a standard deck without jokers?':'tf-3976864588',
+ 'What do opposite sides of one standard die add up to?':'tf-430337007'
  })[q];
  add(cat,{E:'easy',M:'medium',H:'hard'}[d],q,a,[b,c,e],f,commonKey||'fact-'+hash(q),img?{type:'landmark',value:Number(img)-1}:null);
  }
@@ -3919,6 +3953,579 @@ H|The Seahawks’ name was chosen in what way in 1975?|A fan contest|By the owne
 H|Which team’s name was suggested by a schoolteacher in a 1965 fan contest?|Atlanta Falcons|Miami Dolphins|New Orleans Saints|Minnesota Vikings|Several fans suggested Falcons, but Julia Elliott’s entry was chosen for its explanation.
 H|Which team won the 1963 NFL Championship?|Chicago Bears|Green Bay Packers|New York Giants|Baltimore Colts|George Halas’ Bears beat the Giants 14–10.
 `);
+// Animals, American history and Mathematics (appended last so existing question ids never change)
+rows(CATEGORIES[13],`
+E|What is a baby dog called?|Puppy|Kitten|Cub|Calf|Puppies are born with their eyes closed.
+E|What is a baby cat called?|Kitten|Puppy|Foal|Chick|A group of kittens born together is a litter.
+E|What is a baby cow called?|Calf|Foal|Lamb|Kid|Baby elephants and whales are called calves too.
+E|What is a baby kangaroo called?|Joey|Cub|Kit|Pup|A newborn joey is only about the size of a jelly bean.
+E|What is a baby sheep called?|Lamb|Kid|Calf|Fawn|Lambs can stand up within an hour or so of being born.
+E|What is a baby goat called?|Kid|Lamb|Foal|Calf|Goats giving birth are said to be "kidding."
+E|What is a baby deer usually called?|Fawn|Foal|Joey|Kit|A fawn's white spots help it hide in dappled light.
+E|What is a baby horse called?|Foal|Calf|Fawn|Kid|Foals can usually walk within a few hours of birth.
+E|What is a baby frog called when it lives in water with a tail?|Tadpole|Caterpillar|Minnow|Nymph|Tadpoles breathe with gills before they grow lungs.
+E|Which is the largest animal ever known to have lived?|Blue whale|African elephant|Whale shark|Giraffe|A blue whale can grow to around 100 feet long.
+E|Which is the tallest animal in the world?|Giraffe|African elephant|Ostrich|Moose|Adult male giraffes can reach about 18 feet tall.
+E|Which is the fastest land animal over short distances?|Cheetah|Lion|Greyhound|Horse|Cheetahs can sprint at around 60 miles per hour or more.
+E|Which is the largest land animal?|African bush elephant|White rhinoceros|Hippopotamus|Giraffe|A big male can weigh more than six tons.
+E|Which is the largest living bird?|Ostrich|Emu|Bald eagle|Albatross|Ostriches also lay the largest eggs of any living bird.
+E|How many legs does a spider have?|8|6|10|12|Spiders are arachnids, not insects.
+E|How many legs does an insect have?|6|8|4|10|Insects also have three main body sections.
+E|How many arms does an octopus have?|8|6|10|12|Each arm is lined with suckers that can taste and touch.
+E|What do bees collect from flowers to make honey?|Nectar|Sap|Dew|Seeds|Bees also gather pollen as food for their young.
+E|What do bees live in?|A hive|A den|A burrow|A lodge|One honeybee hive can hold tens of thousands of bees.
+E|What does a caterpillar turn into?|A butterfly or moth|A beetle|A dragonfly|A worm|The change is called metamorphosis.
+E|Which black-and-white bear eats mostly bamboo?|Giant panda|Polar bear|Sloth bear|Sun bear|Pandas can spend 10 or more hours a day eating.
+E|Which big cat has orange fur with black stripes?|Tiger|Leopard|Cheetah|Jaguar|No two tigers have exactly the same stripes.
+E|Which big cat is known for the male's mane?|Lion|Tiger|Puma|Leopard|Lions live in family groups called prides.
+E|Which animal has black and white stripes and looks like a horse?|Zebra|Okapi|Tapir|Donkey|Each zebra has its own stripe pattern.
+E|Which animal has a long trunk?|Elephant|Rhinoceros|Hippopotamus|Moose|A trunk has tens of thousands of muscle units.
+E|Which bird can turn its head about 270 degrees?|Owl|Robin|Duck|Pigeon|Owls can't move their eyes much, so they turn their heads.
+E|Which of these birds cannot fly?|Penguin|Robin|Eagle|Swan|Penguins use their wings as flippers to swim.
+E|Which animal builds dams across streams?|Beaver|Otter|Muskrat|Raccoon|Beavers cut down trees with their front teeth.
+E|Which animal carries its home on its back?|Turtle|Lizard|Frog|Hedgehog|A turtle's shell is part of its skeleton.
+E|What do we call an animal that eats only plants?|Herbivore|Carnivore|Omnivore|Insectivore|Cows, deer and rabbits are herbivores.
+E|What do we call an animal that eats mainly meat?|Carnivore|Herbivore|Omnivore|Pollinator|Lions, sharks and hawks are carnivores.
+E|What is a group of lions called?|A pride|A pack|A herd|A flock|Most of the hunting is done by the lionesses.
+E|What is a group of wolves called?|A pack|A pride|A school|A colony|Most packs are families led by the parents.
+E|What is a group of fish swimming together often called?|A school|A pack|A herd|A flock|Swimming in a school can help fish avoid predators.
+E|What is a male chicken called?|Rooster|Drake|Gander|Bull|A young rooster is called a cockerel.
+E|What is a female chicken called?|Hen|Goose|Ewe|Mare|A hen may lay more than 250 eggs a year.
+E|What is a female pig called?|Sow|Boar|Ewe|Doe|Baby pigs are called piglets.
+E|What do you call an adult male in a herd of cattle?|Bull|Ram|Stallion|Buck|A female that has had a calf is a cow.
+E|Which part of a fish lets it breathe underwater?|Gills|Fins|Scales|Tail|Gills take oxygen out of the water.
+E|Which animal is known as man's best friend?|Dog|Cat|Horse|Parrot|Dogs were the first animals people domesticated.
+E|Which animal is famous for spraying a stinky liquid?|Skunk|Badger|Raccoon|Porcupine|Skunks often stamp their feet as a warning first.
+E|Which animal is covered in sharp quills?|Porcupine|Beaver|Armadillo|Otter|Porcupines can't really shoot their quills.
+E|Which reptile can change its skin color?|Chameleon|Crocodile|Tortoise|Python|Color changes help it show its mood and control its warmth.
+E|Which sea creature has five arms and a star shape?|Sea star|Jellyfish|Sea urchin|Squid|Many sea stars can regrow a lost arm.
+E|Which animal is the only mammal that can truly fly?|Bat|Flying squirrel|Sugar glider|Lemur|Flying squirrels glide rather than fly.
+E|Which bird is known for its large, colorful tail feathers with eye spots?|Peacock|Parrot|Flamingo|Toucan|Peacocks are male peafowl; females are peahens.
+E|What color are adult flamingos usually?|Pink|Blue|Green|Yellow|Their color comes from pigments in the food they eat.
+E|Which animal sleeps hanging upside down?|Bat|Owl|Squirrel|Koala|Their feet lock in place, so hanging takes little effort.
+E|What does a polar bear mostly hunt?|Seals|Penguins|Reindeer|Whales|Penguins live far away, mostly in the Southern Hemisphere.
+E|Which animal is known for having one or two humps?|Camel|Llama|Buffalo|Yak|The humps store fat, not water.
+E|Which insect lights up at night?|Firefly|Cricket|Ladybug|Grasshopper|Fireflies are actually a kind of beetle.
+E|Which small red beetle with black spots do gardeners like?|Ladybug|Firefly|Weevil|Cricket|Ladybugs eat aphids that harm plants.
+E|What does a snake use its tongue for?|Smelling|Hearing|Seeing|Stinging|Its forked tongue picks up scent particles from the air.
+E|Which farm animal gives us wool?|Sheep|Pig|Cow|Duck|Shearing a sheep is a bit like a haircut.
+E|Which slow animal hangs in trees in Central and South America?|Sloth|Koala|Panda|Lemur|Sloths come down to the ground only about once a week.
+E|Where does a koala live in the wild?|Australia|Africa|India|Brazil|Koalas eat mostly eucalyptus leaves.
+E|Which sea animal has eight arms and squirts ink?|Octopus|Sea turtle|Dolphin|Seahorse|The ink cloud helps it escape predators.
+E|Which bird is a common symbol of peace?|Dove|Hawk|Crow|Vulture|Doves and pigeons belong to the same family.
+E|Which ocean animal is known for its rows of sharp teeth and top fin?|Shark|Manatee|Sea turtle|Seahorse|Sharks lose and replace teeth all their lives.
+E|What kind of animal is a dolphin?|Mammal|Fish|Reptile|Amphibian|Dolphins breathe air and feed milk to their calves.
+M|Which is the only mammal group that lays eggs?|Monotremes|Marsupials|Rodents|Primates|The platypus and echidnas are the only living members.
+M|Which animal has a duck-like bill, a beaver-like tail and lays eggs?|Platypus|Echidna|Otter|Wombat|Male platypuses also have venomous spurs.
+M|Which is the largest fish in the world?|Whale shark|Great white shark|Ocean sunfish|Manta ray|It feeds mostly on tiny plankton.
+M|Which bird is the fastest animal in a dive?|Peregrine falcon|Golden eagle|Swift|Osprey|Its hunting dive can top 200 miles per hour.
+M|Which is the smallest bird in the world?|Bee hummingbird|House wren|Goldcrest|Zebra finch|It lives in Cuba and weighs less than a penny.
+M|Which birds can hover and fly backward?|Hummingbirds|Swallows|Sparrows|Woodpeckers|Some beat their wings more than 50 times a second.
+M|Which big cat is the largest?|Tiger|Lion|Jaguar|Leopard|Large male tigers can weigh over 500 pounds.
+M|Which is the largest cat native to the Americas?|Jaguar|Cougar|Ocelot|Bobcat|Its bite is strong enough to pierce turtle shells.
+M|Which is the largest living lizard?|Komodo dragon|Green iguana|Gila monster|Perentie|It can grow to about 10 feet long.
+M|Which is the largest living reptile?|Saltwater crocodile|Komodo dragon|Leatherback turtle|Green anaconda|Big males can grow longer than 17 feet.
+M|Which is the largest member of the dolphin family?|Orca|Bottlenose dolphin|Beluga|Narwhal|Orcas are also called killer whales.
+M|Which whale is known for its long, spiral tusk?|Narwhal|Beluga|Sperm whale|Minke whale|The tusk is actually a long tooth.
+M|What is the largest rodent in the world?|Capybara|Beaver|Porcupine|Muskrat|Capybaras live in South America and love the water.
+M|What is a group of crows traditionally called?|A murder|A gaggle|A parliament|A pride|The odd name goes back to the 1400s.
+M|What is a group of owls traditionally called?|A parliament|A murder|A pod|A covey|Most owls actually live alone or in pairs.
+M|What is a group of geese on the ground called?|A gaggle|A murder|A litter|A swarm|Geese flying in a V are called a skein.
+M|What is a group of whales called?|A pod|A colony|A gaggle|A clutch|Dolphins also travel in pods.
+M|What is a group of flamingos called?|A flamboyance|A parliament|A pride|A murder|Large flocks can number in the thousands.
+M|What is a female fox called?|Vixen|Sow|Doe|Jenny|A male fox is called a dog or a tod.
+M|What is a female horse, fully grown, called?|Mare|Ewe|Filly|Sow|A filly is a young female horse.
+M|What is a male duck called?|Drake|Gander|Cob|Tom|A female duck is simply called a duck or hen.
+M|What is a young swan called?|Cygnet|Gosling|Duckling|Eaglet|Cygnets are usually gray or brown at first.
+M|What is a baby goose called?|Gosling|Cygnet|Poult|Squab|Goslings can swim soon after hatching.
+M|What is the offspring of a male donkey and a female horse?|Mule|Hinny|Zorse|Pony|Mules are almost always unable to have young.
+M|What do you call animals that are active mainly at night?|Nocturnal|Diurnal|Aquatic|Dormant|Many nocturnal animals have large eyes or keen hearing.
+M|What do bats use to find insects in the dark?|Echolocation|Heat vision|Magnetism|Whiskers|They listen for echoes of their own high-pitched calls.
+M|What do you call an animal with a backbone?|Vertebrate|Invertebrate|Arthropod|Mollusk|Fish, birds, reptiles, amphibians and mammals all qualify.
+M|What type of animal is a frog?|Amphibian|Reptile|Fish|Mammal|Most amphibians start life in the water.
+M|What type of animal is a kangaroo?|Marsupial|Monotreme|Rodent|Primate|Marsupials usually raise their young in a pouch.
+M|Which marsupial is native to North America?|Virginia opossum|Koala|Wombat|Wallaby|It is known for playing dead when threatened.
+M|How many hearts does an octopus have?|3|1|2|8|Two pump blood to the gills and one to the rest of the body.
+M|What color is an octopus's blood?|Blue|Red|Green|Clear|A copper-based protein gives it the color.
+M|In seahorses, which parent carries the babies?|The father|The mother|Both take turns|Neither|The male has a pouch where the eggs develop.
+M|Which bird is famous for laying eggs in other birds' nests?|Common cuckoo|Barn owl|Blue jay|Mallard|The host birds often raise the cuckoo chick.
+M|Which penguin is the largest?|Emperor penguin|King penguin|Gentoo penguin|Adélie penguin|Emperors stand nearly 4 feet tall.
+M|In emperor penguins, who keeps the egg warm through winter?|The father|The mother|Older siblings|An aunt|He balances it on his feet for about two months.
+M|Which bird has the largest wingspan?|Wandering albatross|Bald eagle|Trumpeter swan|Great blue heron|Its wings can stretch about 11 feet across.
+M|Which animal's fingerprints look very similar to a human's?|Koala|Raccoon|Beaver|Lemur|Even experts can find them hard to tell apart.
+M|Which animal produces cube-shaped droppings?|Wombat|Koala|Armadillo|Badger|The flat sides may help keep them from rolling away.
+M|Which mammal has the thickest fur?|Sea otter|Polar bear|Arctic fox|Beaver|It can have up to a million hairs per square inch.
+M|What color is a polar bear's skin?|Black|White|Pink|Gray|Its hairs are see-through and only look white.
+M|What color is a giraffe's tongue mostly?|Dark purple or black|Bright red|Pale yellow|Green|The dark color may protect it from sunburn.
+M|How many neck bones does a giraffe have?|7|14|21|32|That's the same number as a human.
+M|Which great ape has reddish-orange hair?|Orangutan|Gorilla|Chimpanzee|Bonobo|Orangutans live in the forests of Borneo and Sumatra.
+M|Which is the largest living primate?|Gorilla|Orangutan|Chimpanzee|Mandrill|An adult male is called a silverback.
+M|Lemurs live in the wild on which island?|Madagascar|Borneo|Sri Lanka|Tasmania|There are about 100 kinds of lemur.
+M|Which animal is known for washing its food in water?|Raccoon|Skunk|Badger|Fox|Wet paws may help it feel its food better.
+M|Which snake is famous for spreading a hood?|Cobra|Python|Rattlesnake|Boa constrictor|It flattens its neck ribs to look bigger.
+M|How does a python kill its prey?|Squeezing|Venom|Electric shock|Drowning|Squeezing stops the blood from flowing.
+M|Which fish can produce a strong electric shock?|Electric eel|Moray eel|Clownfish|Swordfish|Some can release over 600 volts.
+M|Which small fish lives safely among sea anemones?|Clownfish|Angelfish|Pufferfish|Guppy|A coat of mucus protects it from the stings.
+M|Which fish puffs itself up when threatened?|Pufferfish|Tuna|Trout|Flounder|Many pufferfish also carry a powerful poison.
+M|What do adult monarch butterflies do each fall in eastern North America?|Fly to Mexico|Dig into mud|Turn into caterpillars|Fly to Alaska|Some travel up to 3,000 miles.
+M|Which plant do monarch caterpillars eat?|Milkweed|Clover|Dandelion|Ivy|It makes them taste bad to many predators.
+M|Which of these insects is a pollinator that lives in colonies with a queen?|Honeybee|Housefly|Cicada|Praying mantis|Worker honeybees are all female.
+M|What is the job of a drone in a honeybee colony?|Mating with a queen|Guarding the hive|Making wax|Collecting nectar|Drones are males and have no stinger.
+M|What are a rhinoceros's horns made of?|Keratin|Bone|Ivory|Enamel|It's the same material as your hair and nails.
+M|What do you call a scientist who studies birds?|Ornithologist|Entomologist|Herpetologist|Botanist|Bird-watchers often help by reporting what they see.
+M|What do you call a scientist who studies insects?|Entomologist|Ornithologist|Geologist|Ichthyologist|About a million insect species have been named.
+M|What is a home built by beavers called?|A lodge|A den|A warren|An eyrie|Most have underwater entrances.
+M|What is a rabbit's network of tunnels called?|A warren|A lodge|A sett|A drey|Many rabbits may share one warren.
+M|What is an eagle's nest called?|An eyrie|A drey|A holt|A roost|Bald eagle nests can weigh a ton or more.
+M|Which animal is the closest living relative of the giraffe?|Okapi|Zebra|Camel|Antelope|Okapis live in the rainforests of the Congo.
+M|Which pet rodent stuffs food into its cheek pouches?|Hamster|Guinea pig|Rat|Gerbil|The pouches can stretch back to its shoulders.
+M|Which dog breed is known for its spots?|Dalmatian|Beagle|Boxer|Poodle|Dalmatian puppies are born without spots.
+M|Which dog breed is famous for its blue-black tongue?|Chow Chow|Labrador Retriever|Pug|Greyhound|Shar-Peis can have dark tongues too.
+M|Which cat breed is known for having almost no hair?|Sphynx|Maine Coon|Persian|Siamese|The breed began with a kitten born in Canada in 1966.
+H|What is the closest living land relative of whales?|Hippopotamus|Elephant|Horse|Bear|Their shared ancestor lived over 50 million years ago.
+H|What are baby porcupines called?|Porcupettes|Quillets|Leverets|Kits|Their quills are soft at birth and harden soon after.
+H|What is a baby hare called?|Leveret|Kit|Joey|Whelp|Unlike rabbits, hares are born furry with open eyes.
+H|What is a baby platypus or echidna often called?|Puggle|Joey|Cria|Squab|It hatches from a small, leathery egg.
+H|What is a baby llama or alpaca called?|Cria|Foal|Kid|Fawn|The name comes from Spanish.
+H|What is a baby eel called at the see-through stage before it turns dark?|Glass eel|Fry eel|Silver eel|Ribbon eel|They drift in from the ocean before heading up rivers.
+H|What is a group of ravens traditionally called?|An unkindness|A flamboyance|A charm|A crash|A conspiracy of ravens is another old name.
+H|What is a group of rhinoceroses called?|A crash|A tower|A dazzle|A bloat|Rhinos can charge at over 30 miles per hour.
+H|What is a group of zebras sometimes called?|A dazzle|A crash|A tower|A romp|Their moving stripes may confuse predators or flies.
+H|What is a group of giraffes called when standing still?|A tower|A dazzle|A bask|A pod|Moving together, they can be called a journey.
+H|What is a group of hippos sometimes called?|A bloat|A crash|A sleuth|A prickle|Hippos spend up to 16 hours a day in water.
+H|What is a group of porcupines called?|A prickle|A crash|A bask|A sleuth|Most porcupines spend much of their time alone.
+H|What is a group of finches called?|A charm|A murder|A bask|A covey|It is most often used for goldfinches.
+H|What is an otter's den called?|A holt|A sett|A drey|A form|It is often hidden among tree roots on a riverbank.
+H|What is a badger's home called?|A sett|A holt|A drey|A lodge|Some setts are used by families for over a century.
+H|What is a squirrel's nest called?|A drey|A sett|A holt|A form|It is usually a ball of leaves and twigs.
+H|What does it mean if an animal is crepuscular?|Active at dawn and dusk|Lives underground|Eats only insects|Sheds its skin|Deer and rabbits are good examples.
+H|What is it called when reptiles spend cold months in a sluggish state?|Brumation|Estivation|Molting|Metamorphosis|Unlike hibernating mammals, they may wake up to drink.
+H|What is summer dormancy in hot, dry weather called?|Estivation|Brumation|Migration|Molting|Some snails, lungfish and frogs do it.
+H|What is the study of reptiles and amphibians called?|Herpetology|Ornithology|Entomology|Malacology|The word comes from Greek for "creeping animal."
+H|What is the study of fish called?|Ichthyology|Herpetology|Mammalogy|Limnology|There are more than 30,000 known fish species.
+H|Which amphibian can regrow its legs and stays in a larval form for life?|Axolotl|Cane toad|Tree frog|Bullfrog|It is native to lakes near Mexico City.
+H|Which tiny animals, also called water bears, can survive the vacuum of space?|Tardigrades|Rotifers|Copepods|Krill|They curl into a dried-out ball called a tun.
+H|Which jellyfish species is nicknamed the "immortal jellyfish"?|Turritopsis dohrnii|Aurelia aurita|Chironex fleckeri|Cyanea capillata|It can turn back into its earlier polyp stage.
+H|Which shark is known to live for centuries?|Greenland shark|Tiger shark|Hammerhead shark|Nurse shark|Scientists estimate at least 270 years.
+H|Which sea creature can throw one of the fastest punches in the animal world?|Mantis shrimp|Hermit crab|Lobster|Horseshoe crab|Its strike can crack thick shells.
+H|Which is the heaviest snake in the world?|Green anaconda|Reticulated python|King cobra|Burmese python|It lives in swamps and rivers of South America.
+H|Which is the longest snake species in the world?|Reticulated python|Green anaconda|King cobra|Black mamba|Some measure more than 20 feet.
+H|Which is the longest venomous snake?|King cobra|Black mamba|Gaboon viper|Coastal taipan|It mostly eats other snakes.
+H|Which snake builds a nest for its eggs?|King cobra|Garter snake|Corn snake|Rattlesnake|The female pushes leaves into a pile and guards it.
+H|Which reptile from New Zealand is the last of its ancient order?|Tuatara|Skink|Gecko|Monitor lizard|Its relatives lived alongside the dinosaurs.
+H|Which flightless parrot is found only in New Zealand?|Kākāpō|Kea|Cockatoo|Macaw|It is the heaviest parrot in the world.
+H|Which bird sleeps and eats on the wing and may stay airborne for about 10 months?|Common swift|Barn swallow|Albatross|Arctic tern|Scientists tracked them with tiny recorders.
+H|Which bird makes the longest yearly migration?|Arctic tern|Canada goose|Barn swallow|Ruby-throated hummingbird|It travels between the Arctic and the Antarctic.
+H|Which living bird has claws on its wings as a chick?|Hoatzin|Toucan|Kiwi|Hornbill|Chicks use them to climb back to the nest.
+H|Which bird has nostrils at the tip of its beak?|Kiwi|Puffin|Pelican|Heron|It sniffs out worms at night.
+H|How many eyes do most spiders have?|8|2|4|12|Some species have six, and a few cave spiders have none.
+H|How many stomach compartments does a cow have?|4|2|3|6|The largest one is called the rumen.
+H|How many pairs of legs does a crab, a decapod, have including its claws?|5|3|4|6|Decapod means "ten feet."
+H|Which animal has the largest eyes of any living land mammal?|Horse|Elephant|Giraffe|Lion|Ostriches have the largest eyes of any land animal.
+H|Which mammal has the highest blood pressure?|Giraffe|Elephant|Blue whale|Horse|It takes a strong heart to push blood up that neck.
+H|Which animal has the longest known pregnancy of any land mammal?|Elephant|Giraffe|Rhinoceros|Camel|It lasts about 22 months.
+H|Which mammals are the only ones covered in true scales?|Pangolins|Armadillos|Anteaters|Echidnas|They roll into a ball when threatened.
+H|Which armadillo relative group includes sloths and anteaters?|Xenarthrans|Ungulates|Lagomorphs|Cetaceans|All of them come from the Americas.
+H|Rabbits and hares belong to which group?|Lagomorphs|Rodents|Marsupials|Ungulates|They have an extra pair of small upper front teeth.
+H|Horses, rhinos and tapirs share which foot feature?|An odd number of toes|Webbed toes|Six toes|Retractable claws|They are called odd-toed ungulates.
+H|Which African rodent lives underground in colonies with a queen?|Naked mole-rat|Meerkat|Springhare|Gerbil|It can live over 30 years.
+H|Which cat cannot fully retract its claws?|Cheetah|Lion|Leopard|Lynx|The claws act like running spikes.
+H|Which bear lives in the Andes of South America?|Spectacled bear|Sun bear|Sloth bear|Kodiak bear|It is named for the pale rings around its eyes.
+H|Which is the smallest bear species?|Sun bear|Black bear|Giant panda|Sloth bear|It lives in the forests of Southeast Asia.
+H|Which whale dives for giant squid and has the largest brain of any animal?|Sperm whale|Humpback whale|Gray whale|Right whale|Its brain weighs around 17 pounds.
+H|What do baleen whales have instead of teeth?|Keratin plates|Bony ridges|Gill rakers|Tusks|The plates strain krill and small fish from the water.
+H|What is the stage between caterpillar and butterfly called?|Chrysalis|Nymph|Larva|Instar|Inside, much of the body is rebuilt.
+H|What are the hard outer wings of a beetle called?|Elytra|Halteres|Antennae|Mandibles|They cover the flying wings underneath.
+H|What does a Tasmanian devil mainly eat?|Meat|Leaves|Nectar|Seaweed|Its jaws can crush bones.
+H|Which insect emerges by the millions after 13 or 17 years underground?|Periodical cicada|Mayfly|Locust|Stag beetle|They are found only in eastern North America.
+H|What gives horseshoe crab blood its blue color?|Copper|Iron|Cobalt|Nickel|Their blood is used to test medicines for safety.
+H|Which bird uses tools by shaping twigs into hooks?|New Caledonian crow|Mourning dove|House sparrow|Mute swan|It uses them to pull insects from holes.
+`);
+rows(CATEGORIES[14],`
+E|Which document announced the American colonies' break from Britain?|Declaration of Independence|The Constitution|Bill of Rights|Mayflower Compact|Congress adopted it on July 4, 1776.
+E|Who was the main author of the Declaration of Independence?|Thomas Jefferson|George Washington|Benjamin Franklin|Alexander Hamilton|He drafted it in Philadelphia at age 33.
+E|Which president is on the one-dollar bill?|George Washington|Abraham Lincoln|Thomas Jefferson|Andrew Jackson|The portrait is based on a painting by Gilbert Stuart.
+E|Which president is on the penny?|Abraham Lincoln|George Washington|Thomas Jefferson|Franklin D. Roosevelt|Lincoln first appeared on it in 1909.
+E|Which president is on the five-dollar bill?|Abraham Lincoln|George Washington|Ulysses S. Grant|Andrew Jackson|The Lincoln Memorial appears on the back.
+E|Which holiday celebrates American independence?|Fourth of July|Memorial Day|Labor Day|Veterans Day|It has been a federal holiday since 1870.
+E|What ship brought the Pilgrims to Plymouth in 1620?|Mayflower|Santa María|Constitution|Arizona|About 102 passengers made the trip.
+E|How many original American colonies were there?|13|10|15|50|They are honored by the 13 stripes on the flag.
+E|How many stars are on today's American flag?|50|48|13|52|There is one star for each state.
+E|How many stripes are on the American flag?|13|50|10|15|Seven are red and six are white.
+E|Which country did the American colonies fight in the Revolutionary War?|Great Britain|France|Spain|Mexico|The war lasted from 1775 to 1783.
+E|Who led the Continental Army in the Revolutionary War?|George Washington|Ulysses S. Grant|Robert E. Lee|Andrew Jackson|He later became the first president.
+E|What did colonists throw into Boston Harbor in 1773?|Tea|Coffee|Sugar|Gunpowder|They dumped 342 chests to protest a tax.
+E|Who is famous for a midnight ride warning that British troops were coming?|Paul Revere|John Hancock|Samuel Adams|Nathan Hale|William Dawes and Samuel Prescott rode that night too.
+E|Who was president during most of the Civil War?|Abraham Lincoln|Andrew Johnson|James Buchanan|Ulysses S. Grant|He took office weeks before the fighting began.
+E|Which two sides fought the American Civil War?|North and South|East and West|America and Britain|Texas and Mexico|They were also called the Union and the Confederacy.
+E|Who gave the Gettysburg Address?|Abraham Lincoln|George Washington|Theodore Roosevelt|Thomas Jefferson|It took only about two minutes.
+E|Which practice did the 13th Amendment end in 1865?|Slavery|Child labor|Dueling|Public hanging|It applied across the whole country.
+E|Who helped many enslaved people escape on the Underground Railroad?|Harriet Tubman|Betsy Ross|Clara Barton|Dolley Madison|She made about 13 trips back to Maryland.
+E|Who refused to give up her bus seat in Montgomery in 1955?|Rosa Parks|Harriet Tubman|Coretta Scott King|Ruby Bridges|Her arrest sparked a bus boycott lasting over a year.
+E|Who gave the "I Have a Dream" speech?|Martin Luther King Jr.|Malcolm X|John F. Kennedy|Frederick Douglass|He gave it at the Lincoln Memorial in 1963.
+E|Who was the first person to walk on the Moon?|Neil Armstrong|Buzz Aldrin|John Glenn|Alan Shepard|He stepped onto the surface on July 20, 1969.
+E|Which brothers made the first powered airplane flight?|Wright brothers|Ringling brothers|Warner brothers|Smith brothers|Their first flight lasted just 12 seconds.
+E|Which inventor is best known for a practical light bulb?|Thomas Edison|Alexander Graham Bell|Henry Ford|Eli Whitney|His lab in New Jersey also produced the phonograph.
+E|Who received the first U.S. telephone patent?|Alexander Graham Bell|Thomas Edison|Samuel Morse|Guglielmo Marconi|His patent was granted in March 1876.
+E|Who made cars affordable with the Model T?|Henry Ford|Walter Chrysler|Ransom Olds|Louis Chevrolet|His company built about 15 million of them.
+E|Which country gave the Statue of Liberty to the United States?|France|England|Italy|Spain|It arrived in 1885 packed in more than 200 crates.
+E|In which city is the Liberty Bell?|Philadelphia|Boston|New York|Baltimore|Its famous crack made it unusable.
+E|In which city was the Declaration of Independence signed?|Philadelphia|Boston|New York|Washington, D.C.|The building is now called Independence Hall.
+E|What was the first permanent English settlement in America?|Jamestown|Plymouth|Boston|Savannah|It was founded in Virginia in 1607.
+E|Which two explorers led a trip to the Pacific starting in 1804?|Lewis and Clark|Mason and Dixon|Stanley and Livingstone|Burke and Wills|The round trip took more than two years.
+E|Which Shoshone woman helped Lewis and Clark?|Sacagawea|Pocahontas|Nanyehi|Weetamoo|She traveled with her baby son on her back.
+E|What were people rushing to California to find in 1849?|Gold|Oil|Silver coins|Diamonds|They became known as forty-niners.
+E|Which old mission in San Antonio is known for an 1836 battle?|The Alamo|Fort Sumter|Fort Knox|Fort McHenry|The defenders held out for 13 days.
+E|Which naval base was attacked on December 7, 1941?|Pearl Harbor|Norfolk|San Diego|Guantanamo Bay|The attack brought the United States into World War II.
+E|Who was president for most of World War II?|Franklin D. Roosevelt|Harry S. Truman|Herbert Hoover|Dwight D. Eisenhower|He was elected four times.
+E|What was the hard economic time of the 1930s called?|Great Depression|Gilded Age|Dust War|Cold War|About one in four workers was jobless in 1933.
+E|Which president was assassinated in Dallas in 1963?|John F. Kennedy|Abraham Lincoln|William McKinley|James Garfield|Lyndon Johnson was sworn in aboard Air Force One.
+E|Which president was shot at Ford's Theatre?|Abraham Lincoln|John F. Kennedy|James Garfield|William McKinley|He was watching a play called Our American Cousin.
+E|Who was the first Black president of the United States?|Barack Obama|Jesse Jackson|Colin Powell|Frederick Douglass|He served two terms, from 2009 to 2017.
+E|Who is known as the "Father of His Country"?|George Washington|Abraham Lincoln|John Adams|James Madison|He is honored with the capital city's name.
+E|Which president's face is NOT on Mount Rushmore?|John F. Kennedy|George Washington|Thomas Jefferson|Theodore Roosevelt|Lincoln is the fourth president carved there.
+E|Which toy was named after President Theodore Roosevelt?|Teddy bear|Yo-yo|Rag doll|Rocking horse|It came from a story about him refusing to shoot a bear.
+E|Which founder is known for a famous kite and lightning experiment?|Benjamin Franklin|John Adams|Thomas Paine|Patrick Henry|He also invented the lightning rod.
+E|Where does the president live?|White House|Capitol|Mount Vernon|Monticello|John Adams was the first president to live there.
+E|What is the national bird of the United States?|Bald eagle|Wild turkey|Peregrine falcon|Red-tailed hawk|It has been on the Great Seal since 1782.
+E|What is the U.S. national anthem?|The Star-Spangled Banner|America the Beautiful|God Bless America|Yankee Doodle|It officially became the anthem in 1931.
+E|Who was the first lady married to George Washington?|Martha|Abigail|Dolley|Mary|She was called "Lady Washington."
+E|Which mail service used fast horseback riders in 1860?|Pony Express|Wells Fargo Flyers|Silver Star Mail|Overland Eagles|It lasted only about 18 months.
+E|Which Native American people met the Pilgrims and shared a 1621 harvest feast?|Wampanoag|Navajo|Sioux|Apache|The three-day feast is linked to today's Thanksgiving.
+E|What does "D.C." stand for in Washington, D.C.?|District of Columbia|District of the Capital|Department of Congress|Dominion of Columbia|The district is not part of any state.
+E|Which state was the last to join the Union?|Hawaii|Alaska|Arizona|New Mexico|It became the 50th state in August 1959.
+E|Which holiday honors those who died serving in the U.S. military?|Memorial Day|Veterans Day|Flag Day|Labor Day|Veterans Day honors everyone who has served.
+E|Who was the first American woman in space?|Sally Ride|Amelia Earhart|Mae Jemison|Christa McAuliffe|She flew on the shuttle Challenger in 1983.
+E|Which female pilot vanished over the Pacific in 1937?|Amelia Earhart|Bessie Coleman|Sally Ride|Harriet Quimby|She was trying to fly around the world.
+E|Which island in New York Harbor welcomed millions of immigrants?|Ellis Island|Staten Island|Coney Island|Alcatraz|More than 12 million people passed through.
+E|What fabric symbol is Betsy Ross said to have sewn?|An American flag|A presidential robe|A quilt of states|An army uniform|Historians have not been able to prove the story.
+E|Which signer's name is a nickname for a signature?|John Hancock|Benjamin Franklin|Samuel Adams|Roger Sherman|His was the biggest name on the Declaration.
+E|What nickname did Abraham Lincoln have?|Honest Abe|Old Hickory|Tricky Dick|Silent Cal|He was also called the Rail Splitter.
+E|How many senators does each state have?|2|1|4|It depends on population|That makes 100 senators in all.
+M|What are the first ten amendments to the Constitution called?|Bill of Rights|Articles of Confederation|Federalist Papers|Magna Carta|They were ratified in 1791.
+M|Who is called the "Father of the Constitution"?|James Madison|Thomas Jefferson|John Adams|George Mason|He later became the fourth president.
+M|Who was the second U.S. president?|John Adams|Thomas Jefferson|James Madison|James Monroe|His son also became president.
+M|Who was the third U.S. president?|Thomas Jefferson|John Adams|James Madison|Andrew Jackson|He doubled the country's size with the Louisiana Purchase.
+M|From which country did the U.S. make the Louisiana Purchase?|France|Spain|Britain|Mexico|It cost about $15 million in 1803.
+M|From which country did the U.S. buy Alaska?|Russia|Canada|Britain|Japan|The price was about two cents an acre.
+M|Which battle was the turning point that brought France in as an American ally?|Saratoga|Bunker Hill|Trenton|Camden|The victory came in the fall of 1777.
+M|Where did the British surrender in 1781?|Yorktown|Lexington|Valley Forge|Saratoga|General Cornwallis claimed to be ill and sent a deputy.
+M|Where did Washington's army spend the hard winter of 1777–78?|Valley Forge|Yorktown|Princeton|Fort Ticonderoga|The camp was about 20 miles from Philadelphia.
+M|Which river did Washington cross on Christmas night in 1776?|Delaware|Hudson|Potomac|Ohio|His troops surprised Hessian soldiers at Trenton.
+M|Who wrote the pamphlet "Common Sense"?|Thomas Paine|Patrick Henry|Samuel Adams|John Jay|It argued for independence in plain language.
+M|Who said "Give me liberty, or give me death!"?|Patrick Henry|Nathan Hale|Thomas Paine|Paul Revere|He is said to have spoken the words in Virginia in 1775.
+M|In which two towns were the first battles of the Revolution fought?|Lexington and Concord|Salem and Plymouth|Trenton and Princeton|Boston and Quincy|The fighting began on April 19, 1775.
+M|Who wrote the words to "The Star-Spangled Banner"?|Francis Scott Key|John Philip Sousa|Irving Berlin|Julia Ward Howe|He wrote them after the attack on Fort McHenry in 1814.
+M|During which war did the British burn the White House?|War of 1812|Revolutionary War|Civil War|Mexican-American War|It happened in August 1814.
+M|Which first lady is remembered for helping save a portrait of Washington in 1814?|Dolley Madison|Abigail Adams|Martha Washington|Mary Todd Lincoln|The British were approaching the White House.
+M|Where did the first shots of the Civil War ring out?|Fort Sumter|Gettysburg|Antietam|Bull Run|The fort sits in the harbor at Charleston, South Carolina.
+M|Where did Robert E. Lee surrender to Ulysses S. Grant?|Appomattox Court House|Gettysburg|Richmond|Vicksburg|The meeting took place on April 9, 1865.
+M|Who was president of the Confederacy?|Jefferson Davis|Robert E. Lee|Stonewall Jackson|Alexander Stephens|He had earlier been a U.S. senator from Mississippi.
+M|Which order in 1863 declared enslaved people in rebelling states free?|Emancipation Proclamation|Missouri Compromise|Homestead Act|Fugitive Slave Act|It also allowed Black men to join the Union forces.
+M|Which was the first state to secede before the Civil War?|South Carolina|Virginia|Georgia|Mississippi|It voted to leave in December 1860.
+M|Which former enslaved man became a famous speaker and newspaper editor?|Frederick Douglass|Booker T. Washington|W.E.B. Du Bois|Langston Hughes|His paper was called The North Star.
+M|Who founded the American Red Cross?|Clara Barton|Dorothea Dix|Jane Addams|Florence Nightingale|She was known as the "Angel of the Battlefield."
+M|Which author wrote "Uncle Tom's Cabin"?|Harriet Beecher Stowe|Louisa May Alcott|Mark Twain|Emily Dickinson|The 1852 novel turned many readers against slavery.
+M|Where was the golden spike driven in 1869 to finish the transcontinental railroad?|Utah|Nevada|Colorado|Nebraska|The ceremony took place at Promontory Summit.
+M|Which 1862 law offered settlers free western land?|Homestead Act|Dawes Act|Pacific Railway Act|Northwest Ordinance|Most claims were for 160 acres.
+M|Where did the Wright brothers make their first powered flight?|Near Kitty Hawk, North Carolina|Dayton, Ohio|Roswell, New Mexico|Long Island, New York|They chose it for steady winds and soft sand.
+M|Which president created the first national wildlife refuge?|Theodore Roosevelt|William Howard Taft|Ulysses S. Grant|Woodrow Wilson|It was Florida's Pelican Island, in 1903.
+M|Which was the first national park in the United States?|Yellowstone|Yosemite|Grand Canyon|Acadia|It was set aside in 1872.
+M|Which president led the U.S. during World War I?|Woodrow Wilson|Theodore Roosevelt|Warren Harding|William Howard Taft|The country entered the war in April 1917.
+M|What did the 19th Amendment guarantee in 1920?|Women's right to vote|An end to slavery|Income tax|Votes at age 18|Suffragists had campaigned for it for more than 70 years.
+M|What did the 18th Amendment ban?|Making and selling alcohol|Gambling|Tobacco|Child labor|The ban lasted from 1920 to 1933.
+M|What were secret bars during Prohibition called?|Speakeasies|Juke joints|Saloons|Honky-tonks|Guests often needed a password to get in.
+M|What was Franklin D. Roosevelt's plan to fight the Depression called?|New Deal|Square Deal|Fair Deal|Great Society|It created programs such as Social Security.
+M|What were Franklin D. Roosevelt's radio talks called?|Fireside chats|Morning briefings|Whistle stops|Town halls|He gave about 30 of them.
+M|What was the drought-stricken Plains region of the 1930s called?|Dust Bowl|Rust Belt|Badlands|Dry Belt|Huge dust storms drove many families west.
+M|Which pilot flew solo nonstop from New York to Paris in 1927?|Charles Lindbergh|Wiley Post|Howard Hughes|Chuck Yeager|His plane was the Spirit of St. Louis.
+M|What was the code name for the U.S. project to build the atomic bomb?|Manhattan Project|Project Apollo|Operation Overlord|Project Mercury|Much of the work was done at Los Alamos, New Mexico.
+M|Which president decided to use atomic bombs in 1945?|Harry S. Truman|Franklin D. Roosevelt|Dwight D. Eisenhower|Herbert Hoover|He had been president for less than four months.
+M|Which general led the D-Day invasion and later became president?|Dwight D. Eisenhower|George Patton|Douglas MacArthur|Omar Bradley|His campaign slogan was "I Like Ike."
+M|Which nickname is linked to the World War II "We Can Do It!" poster?|Rosie the Riveter|Uncle Sam|Betty Boop|Lady Liberty|She came to stand for women in wartime factories.
+M|Native American code talkers of which nation are famous for service in the Pacific in WWII?|Navajo|Seminole|Mohawk|Cree|Their code was never broken.
+M|Which baseball player broke the modern major league color barrier in 1947?|Jackie Robinson|Satchel Paige|Willie Mays|Hank Aaron|His number, 42, is retired across Major League Baseball.
+M|Which court case ended legal segregation in public schools?|Brown v. Board of Education|Plessy v. Ferguson|Roe v. Wade|Marbury v. Madison|The 1954 ruling was unanimous.
+M|Which president signed the Civil Rights Act of 1964?|Lyndon B. Johnson|John F. Kennedy|Dwight D. Eisenhower|Richard Nixon|He signed the Voting Rights Act the next year.
+M|Who was the first Black justice on the Supreme Court?|Thurgood Marshall|Clarence Thomas|Ralph Bunche|Charles Hamilton Houston|He joined the court in 1967.
+M|Who was the first woman on the Supreme Court?|Sandra Day O'Connor|Ruth Bader Ginsburg|Elena Kagan|Sonia Sotomayor|She was appointed by Ronald Reagan in 1981.
+M|What 1962 standoff nearly led to nuclear war?|Cuban Missile Crisis|Bay of Pigs|Berlin Airlift|Suez Crisis|It lasted 13 tense days.
+M|Who was the first American to orbit Earth?|John Glenn|Alan Shepard|Neil Armstrong|Gus Grissom|He circled the planet three times in 1962.
+M|Which Apollo mission first landed people on the Moon?|Apollo 11|Apollo 8|Apollo 13|Apollo 17|Michael Collins stayed in orbit above.
+M|Which scandal led President Nixon to resign?|Watergate|Teapot Dome|Iran-Contra|Whitewater|He left office in August 1974.
+M|Who became president when Nixon resigned?|Gerald Ford|Jimmy Carter|Ronald Reagan|Spiro Agnew|He was never elected president or vice president.
+M|Which president had been a Hollywood actor?|Ronald Reagan|Jimmy Carter|Gerald Ford|George H. W. Bush|He appeared in more than 50 films.
+M|Which president was once a peanut farmer?|Jimmy Carter|Lyndon B. Johnson|Harry S. Truman|Bill Clinton|His farm was in Plains, Georgia.
+M|Which father and son were both president in modern times?|George H. W. and George W. Bush|John and Robert Kennedy|Theodore and Franklin Roosevelt|William and Benjamin Harrison|John Adams and John Quincy Adams did it first.
+M|Who was the only president to serve more than two terms?|Franklin D. Roosevelt|George Washington|Theodore Roosevelt|Ulysses S. Grant|The 22nd Amendment later set a limit.
+M|What was the first state to ratify the Constitution?|Delaware|Pennsylvania|Virginia|Massachusetts|That's why its nickname is "The First State."
+M|What trail did many Cherokee people travel when forced west in 1838–39?|Trail of Tears|Oregon Trail|Santa Fe Trail|Chisholm Trail|Thousands died on the journey.
+M|What route did wagon trains follow from Missouri to the Pacific Northwest?|Oregon Trail|Chisholm Trail|Natchez Trace|Wilderness Road|The trip was about 2,000 miles.
+M|Which invention by Eli Whitney changed Southern farming?|Cotton gin|Steel plow|Mechanical reaper|Threshing machine|It quickly separated seeds from cotton fiber.
+M|Which invention is Samuel Morse known for?|Telegraph|Telephone|Phonograph|Typewriter|His first famous message was sent in 1844.
+M|Which frontiersman blazed the Wilderness Road into Kentucky?|Daniel Boone|Davy Crockett|Kit Carson|Jim Bridger|The road passed through the Cumberland Gap.
+M|Which Tennessee frontiersman and congressman died at the Alamo?|Davy Crockett|Daniel Boone|Sam Houston|Andrew Jackson|He had served three terms in the U.S. House.
+M|Which 1906 disaster destroyed much of San Francisco?|An earthquake and fire|A hurricane|A flood|A tornado|Fires burned for about three days.
+M|Which Massachusetts town held witch trials in 1692?|Salem|Plymouth|Concord|Lexington|Nineteen people were hanged.
+H|Who was the only president to serve two nonconsecutive terms in the 1800s?|Grover Cleveland|Benjamin Harrison|Rutherford B. Hayes|Chester A. Arthur|He was both the 22nd and 24th president.
+H|Which president served the shortest time in office?|William Henry Harrison|James Garfield|Zachary Taylor|Gerald Ford|He died after about a month, in 1841.
+H|Which president never married?|James Buchanan|Martin Van Buren|Franklin Pierce|Millard Fillmore|His niece Harriet Lane served as White House hostess.
+H|Which president was the first one born a U.S. citizen after independence?|Martin Van Buren|Andrew Jackson|John Quincy Adams|John Tyler|He was born in New York in 1782.
+H|Who was the first president to be impeached by the House?|Andrew Johnson|Richard Nixon|Ulysses S. Grant|John Tyler|The Senate fell one vote short of removing him.
+H|Who was the only president who also served as chief justice?|William Howard Taft|John Quincy Adams|Benjamin Harrison|James Madison|He led the Supreme Court from 1921 to 1930.
+H|Which president's nickname was "Old Hickory"?|Andrew Jackson|Zachary Taylor|William Henry Harrison|James K. Polk|Soldiers said he was as tough as hickory wood.
+H|Which president's nickname was "Old Rough and Ready"?|Zachary Taylor|Andrew Jackson|Ulysses S. Grant|James Garfield|He earned it as an army general.
+H|Which president was in office during the Mexican-American War?|James K. Polk|John Tyler|Millard Fillmore|Franklin Pierce|He promised to serve only one term, and did.
+H|Which treaty ended the Mexican-American War?|Treaty of Guadalupe Hidalgo|Treaty of Paris|Treaty of Ghent|Adams–Onís Treaty|Mexico gave up about half its territory.
+H|Which treaty ended the War of 1812?|Treaty of Ghent|Treaty of Paris|Jay Treaty|Treaty of Versailles|It was signed on Christmas Eve, 1814.
+H|Which treaty ended the American Revolutionary War?|Treaty of Paris|Treaty of Ghent|Jay Treaty|Treaty of Tordesillas|Britain recognized American independence in 1783.
+H|What did the U.S. gain from Spain through the 1819 Adams–Onís Treaty?|Florida|Texas|Louisiana|California|It also settled a border out to the Pacific.
+H|Which 1853–54 purchase added land to southern Arizona and New Mexico?|Gadsden Purchase|Louisiana Purchase|Seward Purchase|Walker Purchase|It was wanted for a southern railroad route.
+H|Which secretary of state arranged to buy Alaska?|William Seward|John Hay|Daniel Webster|Henry Clay|Critics called the deal his "Folly."
+H|What governed the U.S. before the Constitution?|Articles of Confederation|Mayflower Compact|Albany Plan|Olive Branch Petition|It gave Congress no power to tax.
+H|Which essays urged New Yorkers to support the Constitution?|The Federalist Papers|Common Sense|The Crisis|Poor Richard's Almanack|Hamilton, Madison and Jay wrote all 85.
+H|Which shared name did the Federalist authors use?|Publius|Brutus|Cato|Silence Dogood|It honored a founder of the Roman Republic.
+H|Which 1786–87 uprising of farmers shook Massachusetts?|Shays' Rebellion|Whiskey Rebellion|Bacon's Rebellion|Dorr Rebellion|It helped convince leaders a stronger government was needed.
+H|Which 1794 uprising protested a tax on a drink?|Whiskey Rebellion|Shays' Rebellion|Boston Tea Party|Bacon's Rebellion|President Washington rode out with the troops himself.
+H|Which 1676 uprising took place in colonial Virginia?|Bacon's Rebellion|Shays' Rebellion|Stono Rebellion|Leisler's Rebellion|Jamestown was burned during the fighting.
+H|Which case established the Supreme Court's power to strike down laws?|Marbury v. Madison|McCulloch v. Maryland|Gibbons v. Ogden|Dred Scott v. Sandford|Chief Justice John Marshall wrote the 1803 ruling.
+H|Which 1896 case allowed "separate but equal" segregation?|Plessy v. Ferguson|Brown v. Board of Education|Dred Scott v. Sandford|Loving v. Virginia|It was overturned in public schools in 1954.
+H|Which 1820 deal balanced slave and free states?|Missouri Compromise|Compromise of 1850|Three-Fifths Compromise|Connecticut Compromise|Maine entered as a free state in the same deal.
+H|Which compromise created a two-house Congress?|Connecticut Compromise|Missouri Compromise|Crittenden Compromise|Compromise of 1877|It's also called the Great Compromise.
+H|Which doctrine warned Europe against new colonies in the Americas?|Monroe Doctrine|Truman Doctrine|Nixon Doctrine|Carter Doctrine|It was announced in 1823.
+H|What was the bloodiest single day of the Civil War?|Battle of Antietam|Battle of Shiloh|First Bull Run|Battle of Fredericksburg|About 23,000 men were killed, wounded or missing.
+H|Which ironclad fought the Virginia (Merrimack) in 1862?|Monitor|Constitution|Maine|Alabama|Neither ship could sink the other.
+H|Which Union victory gave the North control of the Mississippi River in July 1863?|Vicksburg|Gettysburg|Chickamauga|Chattanooga|The city surrendered on July 4.
+H|Which Union general led the "March to the Sea"?|William T. Sherman|George McClellan|Philip Sheridan|George Meade|His army marched from Atlanta to Savannah in 1864.
+H|Which Union general won the Battle of Gettysburg?|George Meade|Ulysses S. Grant|Joseph Hooker|Ambrose Burnside|He had been in command for only three days.
+H|Which abolitionist led the 1859 raid on Harpers Ferry?|John Brown|William Lloyd Garrison|Nat Turner|Wendell Phillips|He hoped to start an uprising of enslaved people.
+H|Which 1848 meeting launched the organized women's rights movement?|Seneca Falls Convention|Hartford Convention|Niagara Movement|Akron Assembly|It was held in upstate New York.
+H|Who co-organized the Seneca Falls Convention with Lucretia Mott?|Elizabeth Cady Stanton|Susan B. Anthony|Sojourner Truth|Alice Paul|She wrote its Declaration of Sentiments.
+H|Who was the first woman elected to Congress?|Jeannette Rankin|Margaret Chase Smith|Shirley Chisholm|Hattie Caraway|Montana sent her to the House in 1916.
+H|Who was the first Black woman elected to Congress?|Shirley Chisholm|Barbara Jordan|Carol Moseley Braun|Maxine Waters|She also ran for president in 1972.
+H|Which territory first gave women full voting rights, in 1869?|Wyoming|Utah|Colorado|Montana|Its nickname is still the Equality State.
+H|What sinking in Havana helped start the Spanish-American War?|USS Maine|Lusitania|USS Arizona|USS Monitor|It exploded in the harbor in February 1898.
+H|What was Theodore Roosevelt's volunteer cavalry in Cuba called?|Rough Riders|Buffalo Soldiers|Green Berets|Minutemen|Most of their horses had to be left in Florida.
+H|What nickname was given to Black cavalry regiments formed after the Civil War?|Buffalo Soldiers|Rough Riders|Doughboys|Tuskegee Airmen|They served across the western frontier.
+H|What nickname did American infantrymen have in World War I?|Doughboys|GIs|Rough Riders|Minutemen|No one is sure where the name came from.
+H|What were Black military pilots trained in Alabama in WWII called?|Tuskegee Airmen|Flying Tigers|Buffalo Soldiers|Night Witches|They were known for escorting bombers.
+H|Which secret 1917 message helped push the U.S. into World War I?|Zimmermann Telegram|XYZ letters|Pentagon Papers|Long Telegram|Germany offered Mexico an alliance.
+H|Which scandal involving oil leases hurt the Harding administration?|Teapot Dome|Watergate|Crédit Mobilier|Whiskey Ring|It was named after a rock formation in Wyoming.
+H|What did the 1944 GI Bill help veterans do?|Go to college and buy homes|Join the police|Move overseas|Avoid all taxes|Millions used it to go to school.
+H|What postwar program helped rebuild Western Europe?|Marshall Plan|New Deal|Lend-Lease Act|Great Society|It provided about $13 billion in aid.
+H|Which program sent supplies to Allies before the U.S. joined World War II?|Lend-Lease|Marshall Plan|Homestead Act|Berlin Airlift|Britain and the Soviet Union received the most.
+H|Which general was removed from command by President Truman in 1951?|Douglas MacArthur|George Patton|Omar Bradley|Matthew Ridgway|They disagreed over the Korean War.
+H|Which president signed the law creating the interstate highway system?|Dwight D. Eisenhower|Franklin D. Roosevelt|John F. Kennedy|Harry S. Truman|The law was passed in 1956.
+H|Which Arkansas city's school integration needed federal troops in 1957?|Little Rock|Fort Smith|Hot Springs|Fayetteville|Nine Black students enrolled at Central High.
+H|Which Alabama bridge is linked to a 1965 voting rights march?|Edmund Pettus Bridge|Bankhead Bridge|Natchez Bridge|Big River Bridge|Marchers were attacked there on "Bloody Sunday."
+H|Which lost colony vanished from the coast of North Carolina?|Roanoke|Jamestown|Popham|Santa Elena|The word "CROATOAN" was found carved on a post.
+H|Which oldest continuously occupied European-founded U.S. city dates to 1565?|St. Augustine|Santa Fe|Jamestown|New Orleans|Spain founded it in Florida.
+H|What was New York City called under the Dutch?|New Amsterdam|New Haarlem|Orange City|New Utrecht|England took it over in 1664.
+H|Who founded the colony of Rhode Island?|Roger Williams|William Penn|John Winthrop|Thomas Hooker|He had been banished from Massachusetts.
+H|Who founded the colony of Georgia?|James Oglethorpe|Lord Baltimore|William Penn|John Smith|He hoped to give the poor and debtors a fresh start.
+H|Which state was an independent republic from 1836 to 1845?|Texas|Florida|Arizona|Oregon|Sam Houston was its first elected president.
+H|Which Lakota leader's warriors helped defeat Custer, alongside Sitting Bull?|Crazy Horse|Geronimo|Chief Joseph|Tecumseh|The Battle of the Little Bighorn was fought in 1876.
+H|Which Shawnee leader built a confederacy to resist American expansion?|Tecumseh|Pontiac|Osceola|Black Hawk|He was killed in battle in 1813.
+H|Who invented the mechanical reaper that changed wheat farming?|Cyrus McCormick|John Deere|Eli Whitney|Robert Fulton|He patented his machine in 1834.
+`);
+rows(CATEGORIES[15],`
+E|What shape has three sides?|Triangle|Square|Pentagon|Circle|Its three angles always add up to 180 degrees.
+E|What shape has four equal sides and four right angles?|Square|Triangle|Trapezoid|Oval|Every square is also a rectangle.
+E|How many sides does a hexagon have?|6|5|7|8|Honeycomb cells are hexagons.
+E|How many sides does an octagon have?|8|6|7|10|A stop sign is an octagon.
+E|How many sides does a pentagon have?|5|6|4|8|A building near Washington, D.C. is named for this shape.
+E|What do you call the answer to an addition problem?|Sum|Product|Difference|Quotient|The numbers you add are called addends.
+E|What do you call the answer to a subtraction problem?|Difference|Sum|Product|Quotient|You can check it by adding back.
+E|What do you call the answer to a multiplication problem?|Product|Sum|Quotient|Difference|The numbers you multiply are called factors.
+E|What do you call the answer to a division problem?|Quotient|Product|Sum|Remainder|Anything left over is the remainder.
+E|How many minutes are in an hour?|60|100|30|90|Counting in 60s goes back to ancient Mesopotamia.
+E|How many seconds are in a minute?|60|100|30|24|An hour has 3,600 seconds.
+E|How many hours are in two days?|48|24|36|72|Each day has 24 hours.
+E|How many items are in a dozen?|12|10|20|6|A baker's dozen is 13.
+E|How many cents are in a quarter?|25|10|20|50|Four quarters make a dollar.
+E|How many dimes make one dollar?|10|5|20|4|Each dime is worth ten cents.
+E|How many nickels make one dollar?|20|10|25|5|Each nickel is worth five cents.
+E|What is any number multiplied by zero?|0|1|The same number|10|Zero groups of anything is nothing.
+E|What is any number multiplied by one?|The same number|0|1|Double the number|One is called the multiplicative identity.
+E|Which of these numbers is even?|14|7|9|21|Even numbers can be split into two equal groups.
+E|Which of these numbers is odd?|17|8|12|20|Odd numbers end in 1, 3, 5, 7 or 9.
+E|Which fraction is the largest?|1/2|1/3|1/4|1/8|The more pieces you cut, the smaller each one is.
+E|Half of a pizza is the same as how many eighths?|4|2|3|6|4/8 and 1/2 are equal fractions.
+E|How many corners does a triangle have?|3|4|2|6|Each corner is called a vertex.
+E|How many faces does a cube have?|6|4|8|12|Every face is a square.
+E|What shape is a basketball?|Sphere|Cube|Cone|Cylinder|Every point on its surface is the same distance from the center.
+E|What shape is a soup can?|Cylinder|Cone|Sphere|Cube|It has two flat circles and one curved side.
+E|What comes next: 2, 4, 6, 8, …?|10|9|12|16|Each number is two more than the last.
+E|What comes next: 5, 10, 15, 20, …?|25|30|22|21|These are multiples of five.
+E|How many degrees are in a right angle?|90|45|180|100|The corners of a sheet of paper are right angles.
+E|What does the symbol "=" mean?|Is equal to|Is greater than|Add|Divide|Welsh mathematician Robert Recorde introduced it in 1557.
+E|What is the smallest whole number?|0|1|10|2|Whole numbers have no fractions or decimals.
+E|How many zeros are in the number one million?|6|5|7|9|A million is a thousand thousands.
+E|How many zeros are in one thousand?|3|2|4|5|A thousand is ten hundreds.
+E|What does a ruler usually measure?|Length|Weight|Temperature|Time|A standard school ruler is 12 inches long.
+E|If you have 3 apples and buy 5 more, how many do you have?|8|7|9|15|3 + 5 = 8.
+M|What is the value of pi to two decimal places?|3.14|3.41|2.72|3.12|Pi Day is celebrated on March 14.
+M|What do you call the distance around a circle?|Circumference|Diameter|Radius|Area|It is about 3.14 times the diameter.
+M|What do you call the distance from a circle's center to its edge?|Radius|Diameter|Chord|Arc|The diameter is twice as long.
+M|What do you call the distance around the outside of a shape?|Perimeter|Area|Volume|Radius|Add up all the side lengths to find it.
+M|What do the angles of a triangle add up to?|180 degrees|90 degrees|360 degrees|270 degrees|That's true for every flat triangle.
+M|What do the angles of a four-sided shape add up to?|360 degrees|180 degrees|270 degrees|540 degrees|You can split it into two triangles.
+M|How many degrees are in a full circle?|360|180|90|400|A half turn is 180 degrees.
+M|What do you call an angle smaller than 90 degrees?|Acute|Obtuse|Right|Reflex|An obtuse angle is between 90 and 180 degrees.
+M|What do you call a triangle with three equal sides?|Equilateral|Isosceles|Scalene|Right|Each of its angles is 60 degrees.
+M|What do you call a triangle with no equal sides?|Scalene|Equilateral|Isosceles|Regular|All three angles are different too.
+M|What is the only even prime number?|2|1|4|0|Every other even number can be divided by 2.
+M|Which of these is a prime number?|29|27|33|39|A prime has exactly two factors: 1 and itself.
+M|Which of these is NOT a prime number?|51|53|47|43|51 is 3 × 17.
+M|What do you call lines that never meet and stay the same distance apart?|Parallel|Perpendicular|Diagonal|Tangent|Railroad tracks are a common example.
+M|What do you call lines that cross at a right angle?|Perpendicular|Parallel|Skew|Curved|Many city streets cross this way.
+M|What do you call the top number in a fraction?|Numerator|Denominator|Quotient|Exponent|The bottom number is the denominator.
+M|What is the average of 4, 8 and 12?|8|6|12|24|The sum, 24, divided by 3 is 8.
+M|In a list of numbers in order, what is the middle one called?|Median|Mean|Mode|Range|The mode is the one that appears most often.
+M|What Roman numeral stands for 50?|L|C|D|X|C is 100 and D is 500.
+M|What Roman numeral stands for 100?|C|L|M|D|It matches the Latin word "centum."
+M|What number is the Roman numeral XIV?|14|16|19|9|X is 10 and IV is 4.
+M|What number is the Roman numeral XL?|40|60|15|90|Putting X before L means 50 minus 10.
+M|What do you call a shape with 10 sides?|Decagon|Dodecagon|Nonagon|Heptagon|"Deca" comes from the Greek word for ten.
+M|How many sides does a heptagon have?|7|6|9|5|The British 50p coin is a rounded version.
+M|How many edges does a cube have?|12|6|8|10|A cube also has 6 faces and 8 corners.
+M|What is the next number: 1, 1, 2, 3, 5, 8, …?|13|11|12|16|In the Fibonacci sequence, you add the last two numbers.
+M|What is the next number: 1, 4, 9, 16, …?|25|20|24|32|These are square numbers.
+M|What is the next number: 3, 6, 12, 24, …?|48|36|30|42|Each number doubles.
+M|If you flip a fair coin, what is the chance of heads?|1 in 2|1 in 3|1 in 4|1 in 6|Past flips don't change the odds.
+M|What is the chance of rolling a 4 on one fair die?|1 in 6|1 in 4|1 in 2|1 in 12|All six numbers are equally likely.
+M|How many cards are in a standard deck without jokers?|52|50|54|48|There are four suits of 13 cards.
+M|What do opposite sides of one standard die add up to?|7|6|8|5|1 is opposite 6, 2 opposite 5, and 3 opposite 4.
+M|Solve for x: x + 7 = 15.|8|7|9|22|Take 7 away from both sides.
+M|Solve for x: 3x = 27.|9|6|24|30|Divide both sides by 3.
+M|What is 2 + 3 × 4?|14|20|24|11|Multiply before you add.
+M|What is 1/2 + 1/4?|3/4|2/6|1/6|2/4|Half is the same as 2/4.
+M|What is 0.75 written as a fraction?|3/4|7/5|1/4|2/3|Think of three quarters making 75 cents.
+M|How many years are in a score?|20|10|12|50|Lincoln's "four score and seven" is 87.
+M|How many items are in a gross?|144|100|120|12|A gross is a dozen dozens.
+M|What tool draws circles in geometry class?|Compass|Protractor|Ruler|Set square|A protractor measures angles.
+H|Which theorem says a² + b² = c² for right triangles?|Pythagorean theorem|Fermat's last theorem|Binomial theorem|Euler's formula|Here c is the longest side.
+H|What is the longest side of a right triangle called?|Hypotenuse|Base|Altitude|Median|It is always opposite the right angle.
+H|A right triangle has short sides 3 and 4. How long is the third side?|5|6|7|12|9 + 16 = 25, and 5 × 5 = 25.
+H|A right triangle has short sides 5 and 12. How long is the third side?|13|15|17|14|25 + 144 = 169, which is 13 × 13.
+H|A right triangle has short sides 8 and 15. How long is the third side?|17|19|20|23|64 + 225 = 289, which is 17 × 17.
+H|What is a number called when it cannot be written as a fraction of whole numbers?|Irrational|Imaginary|Composite|Negative|Pi and the square root of 2 are examples.
+H|Which Greek mathematician wrote "Elements"?|Euclid|Pythagoras|Archimedes|Ptolemy|It was used as a geometry textbook for over 2,000 years.
+H|Which Greek thinker is said to have shouted "Eureka!" in his bath?|Archimedes|Euclid|Plato|Thales|He also closely estimated the value of pi.
+H|Which two people independently developed calculus?|Newton and Leibniz|Euler and Gauss|Pascal and Fermat|Euclid and Archimedes|Their supporters argued for years over who was first.
+H|Which mathematician's story says he quickly summed 1 to 100 as a schoolboy?|Carl Friedrich Gauss|Leonhard Euler|Isaac Newton|Blaise Pascal|He paired the numbers to make 50 sums of 101.
+H|What is the sum of all whole numbers from 1 to 100?|5,050|5,000|10,100|4,950|Fifty pairs each add up to 101.
+H|What is the sum of all whole numbers from 1 to 10?|55|45|50|60|Five pairs each add up to 11.
+H|What word did a child reportedly coin for 1 followed by 100 zeros?|Googol|Centillion|Zillion|Gigantillion|The company Google's name is a play on it.
+H|Which mathematician worked with Hardy and came from India?|Srinivasa Ramanujan|Aryabhata|Brahmagupta|C. V. Raman|He was largely self-taught.
+H|What is notable about 1729, the "taxicab number"?|It is a sum of two cubes in two ways|It is a perfect square|It is the largest prime|It equals 12 factorial|1³ + 12³ and 9³ + 10³ both give it.
+H|What does 5! (five factorial) equal?|120|25|60|15|5 × 4 × 3 × 2 × 1 = 120.
+H|What does 4! (four factorial) equal?|24|16|10|12|It's the number of ways to line up four people.
+H|What is any nonzero number raised to the power of zero?|1|0|The same number|Undefined|Dividing a power by itself always gives 1.
+H|What is the only number that is neither positive nor negative?|0|1|−1|Pi|It sits at the center of the number line.
+H|What is the imaginary unit i squared?|−1|1|0|−i|Imaginary numbers are widely used in electronics.
+H|What is a polygon with 12 sides called?|Dodecagon|Decagon|Hendecagon|Icosagon|A clock's 12 hour marks form one.
+H|What is a polygon with 9 sides called?|Nonagon|Octagon|Decagon|Heptagon|It is also called an enneagon.
+H|How many faces does a dodecahedron have?|12|10|20|8|Each face is a pentagon.
+H|How many faces does an icosahedron have?|20|12|10|30|It is the shape of a 20-sided game die.
+H|How many Platonic solids are there?|5|4|6|7|The cube is the most familiar one.
+H|What do the angles inside a pentagon add up to?|540 degrees|360 degrees|720 degrees|450 degrees|It splits into three triangles.
+H|What do the angles inside a hexagon add up to?|720 degrees|540 degrees|360 degrees|900 degrees|It splits into four triangles.
+H|What is the smallest perfect number?|6|1|12|28|Its smaller factors, 1, 2 and 3, add up to 6.
+H|After 6, what is the next perfect number?|28|12|18|36|1 + 2 + 4 + 7 + 14 = 28.
+H|What do you call a surface with only one side, made by twisting a strip?|Möbius strip|Klein loop|Pascal ribbon|Euler band|Trace a line down its middle and you cover both "sides."
+H|What do you call a pattern that repeats itself at smaller scales?|Fractal|Tessellation|Tangent|Helix|Ferns and coastlines look a lot like them.
+H|What is the golden ratio, to three decimal places?|1.618|1.414|2.718|3.142|Neighboring Fibonacci numbers get closer and closer to it.
+H|Which number, about 2.718, is the base of natural logarithms?|e|Pi|Phi|i|It shows up in compound interest and population growth.
+H|What is the logarithm base 10 of 1,000?|3|10|30|100|10 × 10 × 10 = 1,000.
+H|What is the binary number 1010 in ordinary decimal?|10|12|8|5|It means 8 + 2.
+H|What is the decimal number 7 in binary?|111|101|110|1001|It means 4 + 2 + 1.
+H|What is the chance of rolling a total of 7 with two dice?|1 in 6|1 in 7|1 in 12|1 in 36|It is the most likely total.
+H|What is the chance of rolling double sixes with two dice?|1 in 36|1 in 6|1 in 12|1 in 18|Multiply 1/6 by 1/6.
+H|If you flip a fair coin three times, what is the chance of all heads?|1 in 8|1 in 3|1 in 6|1 in 4|1/2 × 1/2 × 1/2 = 1/8.
+H|How many people give a better-than-even chance that two share a birthday?|23|50|183|100|This surprise is called the birthday paradox.
+H|A bat and ball cost $1.10. The bat costs $1 more. What does the ball cost?|5 cents|10 cents|1 cent|15 cents|The bat is $1.05, exactly a dollar more.
+H|What is the slope of the line y = 3x + 2?|3|2|5|−3|The 2 tells you where it crosses the y-axis.
+H|What is the derivative of x²?|2x|x|x³|2|It gives the slope of the curve at any point.
+H|Which formula gives the area of a circle?|πr²|2πr|πd|4πr²|2πr gives the distance around it.
+H|What Roman numeral stands for 500?|D|C|M|L|M is 1,000.
+E|What is 7 × 8?|56|64|48|49|7 × 8 is the same as 8 × 7.
+E|What is 6 × 7?|42|44|48|35|6 × 7 is the same as 7 × 6.
+E|What is 9 × 6?|54|63|56|48|9 × 6 is the same as 6 × 9.
+E|What is 8 × 4?|32|28|40|36|8 × 4 is the same as 4 × 8.
+E|What is 5 × 9?|45|47|50|40|5 × 9 is the same as 9 × 5.
+E|What is 3 × 7?|21|24|14|23|3 × 7 is the same as 7 × 3.
+E|What is 9 × 9?|81|72|90|83|That makes 81 a square number.
+E|What is 4 × 6?|24|26|18|28|4 × 6 is the same as 6 × 4.
+E|What is 8 × 8?|64|72|66|56|That makes 64 a square number.
+E|What is 10 × 7?|70|60|72|63|10 × 7 is the same as 7 × 10.
+E|What is 9 + 6?|15|17|25|16|Check it: 15 − 6 = 9.
+E|What is 8 + 7?|15|16|17|13|Check it: 15 − 7 = 8.
+E|What is 15 + 12?|27|25|29|37|Check it: 27 − 12 = 15.
+E|What is 24 + 16?|40|50|38|41|Check it: 40 − 16 = 24.
+E|What is 35 + 25?|60|58|70|61|Check it: 60 − 25 = 35.
+E|What is 13 − 5?|8|10|18|7|Check it: 8 + 5 = 13.
+E|What is 20 − 9?|11|21|12|13|Check it: 11 + 9 = 20.
+E|What is 17 − 8?|9|19|11|10|Check it: 9 + 8 = 17.
+E|What is 50 − 15?|35|37|45|34|Check it: 35 + 15 = 50.
+E|What is 100 − 35?|65|75|67|64|Check it: 65 + 35 = 100.
+E|What is 24 ÷ 6?|4|7|3|5|4 × 6 = 24.
+E|What is 35 ÷ 7?|5|8|6|7|5 × 7 = 35.
+E|What is 48 ÷ 8?|6|5|8|7|6 × 8 = 48.
+E|What is 63 ÷ 9?|7|10|6|8|7 × 9 = 63.
+E|What is 40 ÷ 5?|8|11|7|10|8 × 5 = 40.
+M|What is 10% of 50?|5|4|7|15|10% means 10 out of every 100.
+M|What is 25% of 80?|20|19|40|25|25% means 25 out of every 100.
+M|What is 20% of 60?|12|24|22|14|20% means 20 out of every 100.
+M|What is 15% of 40?|6|5|12|16|15% means 15 out of every 100.
+M|What is 75% of 40?|30|60|29|32|75% means 75 out of every 100.
+M|What is 30% of 90?|27|54|32|37|30% means 30 out of every 100.
+M|What is 5% of 200?|10|9|20|15|5% means 5 out of every 100.
+M|What is 11 squared?|121|132|131|22|11 × 11 = 121.
+M|What is 12 squared?|144|154|156|24|12 × 12 = 144.
+M|What is 13 squared?|169|182|179|26|13 × 13 = 169.
+M|What is 15 squared?|225|240|210|235|15 × 15 = 225.
+M|What is 20 squared?|400|380|40|410|20 × 20 = 400.
+M|What is the square root of 49?|7|8|6|10|7 × 7 = 49.
+M|What is the square root of 81?|9|10|8|12|9 × 9 = 81.
+M|What is the square root of 144?|12|13|11|15|12 × 12 = 144.
+M|A rectangle is 12 feet by 8 feet. What is its area in square feet?|96|40|20|108|Multiply length by width: 12 × 8.
+M|A rectangle is 9 feet by 7 feet. What is its area in square feet?|63|32|16|72|Multiply length by width: 9 × 7.
+M|A rectangle is 15 feet by 4 feet. What is its area in square feet?|60|38|19|75|Multiply length by width: 15 × 4.
+M|A rectangle is 10 feet by 6 feet. What is its perimeter in feet?|32|60|16|36|Add all four sides: 10 + 6 + 10 + 6.
+M|A rectangle is 14 feet by 5 feet. What is its perimeter in feet?|38|70|19|42|Add all four sides: 14 + 5 + 14 + 5.
+M|What is 25 × 4?|100|110|96|90|Check it: 100 ÷ 4 = 25.
+M|What is 12 × 12?|144|156|134|132|Check it: 144 ÷ 12 = 12.
+M|What is 15 × 6?|90|80|84|100|Check it: 90 ÷ 6 = 15.
+M|What is 18 × 5?|90|85|108|80|Check it: 90 ÷ 5 = 18.
+M|What is 25 × 8?|200|190|210|225|Check it: 200 ÷ 8 = 25.
+M|A car goes 60 miles per hour for 2.5 hours. How far does it go?|150 miles|120 miles|210 miles|70 miles|Distance is speed times time.
+M|A car goes 50 miles per hour for 4 hours. How far does it go?|200 miles|175 miles|250 miles|60 miles|Distance is speed times time.
+M|A $40 item is 25% off. What is the sale price?|$30|$10|$35|$25|The discount is $10.
+M|A $80 item is 20% off. What is the sale price?|$64|$16|$69|$59|The discount is $16.
+M|A $60 item is 50% off. What is the sale price?|$30|$40|$35|$25|The discount is $30.
+H|What is 3 cubed?|27|9|12|30|3 × 3 × 3 = 27.
+H|What is 4 cubed?|64|12|20|68|4 × 4 × 4 = 64.
+H|What is 5 cubed?|125|15|30|130|5 × 5 × 5 = 125.
+H|What is 10 cubed?|1,000|100|110|1,010|10 × 10 × 10 = 1,000.
+H|What is 2 to the power of 6?|64|128|32|12|Start at 2 and double it 5 times.
+H|What is 2 to the power of 8?|256|512|128|16|Start at 2 and double it 7 times.
+H|What is 2 to the power of 10?|1,024|2,048|512|20|Start at 2 and double it 9 times.
+H|What is the square root of 196?|14|15|13|16|14 × 14 = 196.
+H|What is the square root of 256?|16|17|15|18|16 × 16 = 256.
+H|What is the square root of 324?|18|19|17|20|18 × 18 = 324.
+H|What is the square root of 625?|25|26|24|27|25 × 25 = 625.
+H|What is 17 × 6?|102|119|96|112|Check it: 102 ÷ 6 = 17.
+H|What is 24 × 15?|360|384|345|370|Check it: 360 ÷ 15 = 24.
+H|What is 19 × 11?|209|228|198|219|Check it: 209 ÷ 11 = 19.
+H|Solve for x: 2x + 5 = 17.|6|7|5|9|2 × 6 + 5 = 17.
+H|Solve for x: 4x − 3 = 21.|6|7|5|9|4 × 6 − 3 = 21.
+H|Solve for x: 5x + 10 = 45.|7|8|6|10|5 × 7 + 10 = 45.
+H|What is the greatest common factor of 12 and 18?|6|3|9|2|6 divides evenly into both numbers.
+H|What is the greatest common factor of 24 and 36?|12|6|9|4|12 divides evenly into both numbers.
+H|What is the least common multiple of 4 and 6?|12|24|6|16|It is the first number in both times tables.
+H|What is the least common multiple of 8 and 12?|24|96|12|32|It is the first number in both times tables.
+`);
 if(typeof module!=='undefined')module.exports={BANK,CATEGORIES,COUNTRY_DATA};
 
 </script>
@@ -4027,7 +4634,7 @@ if(typeof module!=='undefined')module.exports={BANK,CATEGORIES,COUNTRY_DATA};
 const E=Engine;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ICONS=['🌍','🏔️','🏛️','🗺️','🏳️','🎭','🏅','🗞️','🗣️','🤔','🍜','🌊','🏈'];
+const ICONS=['🌍','🏔️','🏛️','🗺️','🏳️','🎭','🏅','🗞️','🗣️','🤔','🍜','🌊','🏈','🐾','🗽','🧮'];
 const AVATARS=['🧭','🦊','🦉','🐻','🐼','🦁','🐯','🐸','🐙','🦅','🐬','🚀','🌟','🐲','🦋','🦖','🐨','🐧','🎨','🌎'];
 const COLORS=['#d4efe9','#dce7ff','#ffe8cb','#f3dcf5','#fce0df','#d4efc4','#f9edb7','#dce5e9'];
 // Vivid companion colors to the player's existing avatar selection. All use dark ink.
@@ -4111,6 +4718,9 @@ if(!storage.get('cats-v2',false)){for(const c of CATEGORIES.slice(6))if(!cfg.cat
 if(!storage.get('cats-v3',false)){if(!cfg.categories.includes('Food'))cfg.categories.push('Food');storage.set('config',cfg);storage.set('cats-v3',true)}
 if(!storage.get('cats-v4',false)){if(!cfg.categories.includes('Mountains, oceans & rivers'))cfg.categories.push('Mountains, oceans & rivers');storage.set('config',cfg);storage.set('cats-v4',true)}
 if(!storage.get('cats-v5',false)||(cfg.catsVersion||0)<5){if(!cfg.categories.includes('NFL team history'))cfg.categories.push('NFL team history');cfg.catsVersion=5;storage.set('config',cfg);storage.set('cats-v5',true)}
+// Animals, American history and Mathematics: switched on once for saved settings from before they existed.
+function addV6Cats(){if((cfg.catsVersion||0)>=6)return false;for(const c of CATEGORIES.slice(13))if(!cfg.categories.includes(c))cfg.categories.push(c);cfg.catsVersion=6;return true}
+if(addV6Cats())storage.set('config',cfg);
 let prefs=storage.get('prefs',{effects:true,music:true});
 // Background tunes are on by default now; switch them on once for anyone who had the old default.
 if(!storage.get('music-v2',false)){prefs.music=true;storage.set('prefs',prefs);storage.set('music-v2',true)}
@@ -4272,6 +4882,7 @@ function applyCloud(k,d){
    cfg={...d.config,categories:d.config.categories.filter(c=>CATEGORIES.includes(c)),players:snapshotPlayers(d.config.players)};
    // A copy saved before the NFL category existed still gets it switched on once.
    if((cfg.catsVersion||0)<5){if(!cfg.categories.includes('NFL team history'))cfg.categories.push('NFL team history');cfg.catsVersion=5;setTimeout(()=>schedulePush('settings'),0)}
+   if(addV6Cats())setTimeout(()=>schedulePush('settings'),0);
    if(d.prefs&&typeof d.prefs==='object')prefs={effects:d.prefs.effects!==false,music:d.prefs.music!==false};
    write('config',cfg);write('prefs',prefs);write('settingsAt',at);return true;
  }
