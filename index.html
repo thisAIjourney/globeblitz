@@ -1008,6 +1008,16 @@ html.tv-compact.presentation-active .modal{font-size:16px;padding:18px}
 html.tv-compact.presentation-active .modal h2{font-size:22px}
 html.tv-compact.presentation-active .modal .secondary,html.tv-compact.presentation-active .modal .primary,html.tv-compact.presentation-active .modal .danger,html.tv-compact.presentation-active .modal .danger-outline{font-size:16px}
 
+/* Bigger, bolder app title in the top bar */
+.topbar .brandname,.home-topbar .brandname{display:inline;font-size:33px;font-weight:900;letter-spacing:-.04em;text-shadow:0 2px 14px #7b3fe466,0 0 2px #0006}
+.topbar .brand-rush{text-shadow:0 0 18px #ffc21a55}
+.topbar .brandmark,.home-topbar .brandmark{width:50px;height:50px;border-radius:12px}
+.topbar .brand{gap:12px}
+@media(max-width:680px){.topbar .brandname,.home-topbar .brandname{font-size:28px}.topbar .brandmark,.home-topbar .brandmark{width:42px;height:42px;border-radius:10px}.topbar .brand{gap:10px}}
+@media(max-width:400px){.topbar .brandname,.home-topbar .brandname{font-size:28px}.topbar .brandmark,.home-topbar .brandmark{width:40px;height:40px}.topbar .brand{gap:8px}}
+@media(max-width:340px){.topbar .brandname,.home-topbar .brandname{font-size:21px}}
+html.presentation-active .topbar .brandname{font-size:30px}
+html.tv-compact.presentation-active .topbar .brandname{font-size:22px}
 </style>
 <title>Zaba Trivia — Family Trivia</title>
 <meta name="claude:search" content="A family trivia party game for one to six players. Players take turns answering multiple-choice questions on capitals, flags, geography, history, landmarks, cultures, sports, world events, languages, food, mountains, oceans and rivers, and true-or-false odd facts, with a ticking countdown, steals, background tunes and a live scoreboard. Dark game-show look with a TV mode for big screens. Similar to a TV quiz show.">
@@ -4537,9 +4547,20 @@ if(typeof module!=='undefined')module.exports={BANK,CATEGORIES,COUNTRY_DATA};
  const bank=data.BANK, cats=data.CATEGORIES,byId=new Map(bank.map(q=>[q.id,q]));
  const shuffle=(arr,rng=Math.random)=>{let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  const makeTurn=(q,player,rng)=>({qid:q.id,player,options:q.format==='tf'?[...q.options]:shuffle(q.options,rng)});
+ const TEMPLATES=new Set(['cap','flag','continent','currency','lang','land','coast','nb','city']);
+ const byKey=new Map();for(const q of bank)if(!byKey.has(q.key))byKey.set(q.key,q);
+ const normAns=a=>String(a).toLowerCase().replace(/[^a-z0-9]/g,'');
+ // Question type and subject (country) for generated questions; answer for all.
+ function feat(q){if(q._f)return q._f;const m=/^([a-z]+)-(.+)$/.exec(q.key)||[];const t=TEMPLATES.has(m[1])?m[1]:null;
+   return q._f={t,s:t?m[2]:null,a:q.format==='tf'?'tf:'+q.key:normAns(q.correct)}}
  function generate(players,rounds,selected,recent=[],rng=Math.random,usedInitial=[]){
    const allowed=bank.filter(q=>selected.includes(q.cat));
    const used=new Set(usedInitial), recentSet=new Set(recent), counts=Object.fromEntries(cats.map(c=>[c,0]));
+   // Recent history: rank by age (0 = newest) and collect types, countries and answers from about the last 4 games.
+   const recentRank=new Map();recent.forEach((k,i)=>{if(!recentRank.has(k))recentRank.set(k,i)});
+   const recentT={},recentS=new Set(),recentA=new Set();
+   for(const k of recent.slice(0,Math.max(60,players.length*rounds*4))){const r=byKey.get(k);if(!r)continue;const f=feat(r);if(f.t)recentT[f.t]=(recentT[f.t]||0)+1;if(f.s)recentS.add(f.s);recentA.add(f.a)}
+   const gameT={},gameS=new Set(),gameA=new Set();
    const schedules=Array.from({length:players.length*rounds});
    let slots=schedules.map((_,i)=>i);slots=Array.from({length:schedules.length},(_,i)=>i);
    // Allocate constrained difficulty first, leaving mixed players to draw from any pool.
@@ -4549,10 +4570,19 @@ if(typeof module!=='undefined')module.exports={BANK,CATEGORIES,COUNTRY_DATA};
      const p=i%players.length,d=players[p].difficulty;
      let pool=allowed.filter(q=>!used.has(q.key)&&(d==='mixed'||q.difficulty===d));
      if(!pool.length)throw Error('Not enough distinct '+(d==='mixed'?'':d+'-level ')+'questions for the selected categories and game length. Choose more categories, fewer rounds, or Mixed difficulty.');
-     let fresh=pool.filter(q=>!recentSet.has(q.key)); if(fresh.length)pool=fresh;
-     // Favour under-represented categories without forcing a difficulty mismatch.
-     const min=Math.min(...pool.map(q=>counts[q.cat]));let shortlist=pool.filter(q=>counts[q.cat]===min);
+     // Score each candidate: unseen first (oldest-seen next), balanced categories, and variety in
+     // question type, country and answer within this game and the last few games.
+     let best=Infinity,shortlist=[];
+     for(const c of pool){
+       const f=feat(c);let sc=counts[c.cat]*10;
+       if(recentRank.has(c.key))sc+=1000+Math.round((recent.length-recentRank.get(c.key))*400/Math.max(1,recent.length));
+       if(f.t){sc+=(gameT[f.t]||0)*7+(recentT[f.t]||0)*2}
+       if(f.s){sc+=(gameS.has(f.s)?12:0)+(recentS.has(f.s)?5:0)}
+       sc+=(gameA.has(f.a)?12:0)+(recentA.has(f.a)?4:0);
+       if(sc<best){best=sc;shortlist=[c]}else if(sc===best)shortlist.push(c);
+     }
      let q=shortlist[Math.floor(rng()*shortlist.length)];used.add(q.key);counts[q.cat]++;
+     {const f=feat(q);if(f.t)gameT[f.t]=(gameT[f.t]||0)+1;if(f.s)gameS.add(f.s);gameA.add(f.a)}
      schedules[i]=makeTurn(q,p,rng);
    }
    return schedules;
@@ -4801,7 +4831,15 @@ async function toggleFullscreen(){
    }
  }finally{fullscreenBusy=false;syncFullscreen()}
 }
-function saveGame(){if(game){storage.set('game',game);saved=game}}
+function saveGame(){if(game){storage.set('game',game);saved=game;rememberAsked()}}
+// Add questions already shown in this game to the recent list, even if the game is quit early.
+function rememberAsked(){
+ if(!game||!Array.isArray(game.turns))return;const upto=Math.min(game.turns.length,(game.index||0)+1);
+ if((game.remembered||0)>=upto)return;
+ const keys=game.turns.slice(game.remembered||0,upto).map(t=>E.byId.get(t.qid)?.key).filter(Boolean).reverse();
+ game.remembered=upto;const recent=storage.get('recent',[]);
+ storage.set('recent',[...new Set([...keys,...recent])].slice(0,1500));
+}
 function notify(msg){const t=$('#toast');t.className='toast';t.textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className='';t.textContent=''},3200)}
 function avatar(p,cls=''){return '<span class="avatar '+cls+'" style="background:'+esc(COLORS.includes(p.color)?p.color:COLORS[0])+'">'+esc(p.avatar||'🧭')+'</span>'}
 function sel(opts,value,action,extra=''){return '<div class="select-wrap"><select data-change="'+action+'" '+extra+'>'+opts.map(([v,l])=>'<option value="'+esc(v)+'"'+(value===v?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select></div>'}
